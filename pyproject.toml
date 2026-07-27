@@ -1,0 +1,21 @@
+[project]
+name = "tes_llm_gpt"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "TonyNMS",email = "tonylijiahe@icloud.com"},
+]
+dependencies = ["matplotlib>=3.11.1", "numpy>=2.5.1", "pylzma>=0.6.1", "torch>=2.13.0"]
+requires-python = "==3.12.*"
+readme = "README.md"
+license = {text = "MIT"}
+
+
+[tool.pdm]
+distribution = false
+
+[[tool.pdm.source]]
+name = "torch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+verify_ssl = true
+include_packages = ["torch", "torchvision", "torchaudio"]
