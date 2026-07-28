@@ -18,7 +18,7 @@ print(device)
 
 block_size = 16
 batch_size = 16
-max_iters = 30000
+max_iters = 250
 learning_rate = 3e-4
 eval_iters  = 250
 n_embd = 300
@@ -197,6 +197,7 @@ class GPTV1Model(nn.Module):
         if targets is None:
             loss = None
         else:
+            
             B,T,C = logits.shape
             logits = logits.view(B * T, C) 
             targets = targets.view(B * T) 
@@ -205,7 +206,12 @@ class GPTV1Model(nn.Module):
 
     def generate(self , index, max_new_tokens): 
         for _ in range (max_new_tokens):
-            logits, loss  = self.forward(index)  
+            
+            # Keep only the most recent block_size tokens.
+            index_condition = index[:, -block_size:]
+            # The model now receives no more than block_size tokens.
+            logits, _ = self(index_condition)
+            #logits, loss  = self.forward(index)  
             logits = logits[:, -1 , :] 
             probs = F.softmax(logits, dim = -1) 
             index_next  = torch.multinomial(probs, num_samples = 1)           
