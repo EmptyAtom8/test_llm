@@ -25,7 +25,6 @@ max_iters = 10000
 learning_rate = 3e-4
 eval_iters  = 250
 n_embd = 350
-<span  style='color: #f16707;'> </span>
 n_head = 4 
 n_layer =4 # defines how man layers of decoder we have
 dropout =0.2 
