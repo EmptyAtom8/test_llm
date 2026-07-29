@@ -14,7 +14,7 @@ import torch.nn.functional as F
 with open ('vocab.txt', 'r', encoding = 'utf-8') as f:
     text  = f.read()
 device = "cuda" if torch.cuda.is_available() else 'cpu'
-
+device = "mps" if torch.mps.us_available() else 'cpu'
 
 print("-------Current Device for Training is : ---------")
 print(device)
